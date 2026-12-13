@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escort log</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./storage.js" defer></script>
+  <script src="./kiosk.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame brand"><span class="brand-mark" aria-hidden="true">E</span> Escort log</div>
+  </header>
+  <main class="frame">
+    <section aria-labelledby="scan-title" class="scan-panel">
+      <ol class="steps" aria-label="Scan sequence">
+        <li id="first-step" aria-current="step"><span>1</span> Escortee</li>
+        <li id="second-step"><span>2</span> Escorter</li>
+      </ol>
+      <div class="scan-content">
+        <div class="reader-icon" aria-hidden="true"><i></i></div>
+        <div>
+          <h1 id="scan-title">Scan escortee badge</h1>
+          <p id="instruction">The employee being escorted scans first.</p>
+        </div>
+      </div>
+      <form id="scan-form">
+        <label for="badge">Badge scan input</label>
+        <div class="form-row">
+          <input id="badge" type="password" maxlength="128" autocomplete="off" spellcheck="false" placeholder="Ready for badge input" required disabled>
+          <button id="submit" type="submit" disabled>Record scan</button>
+        </div>
+      </form>
+      <div class="feedback">
+        <p id="message" role="status"></p>
+        <button id="cancel" type="button" hidden>Cancel transaction</button>
+      </div>
+    </section>
+    <section class="log-panel" aria-labelledby="log-title">
+      <div class="log-heading">
+        <div>
+          <h2 id="log-title">Recent transactions</h2>
+          <p>Latest 25 records · Local time · Log saved in this browser profile</p>
+        </div>
+        <button type="button" id="export" disabled>Download CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Escortee badge</th><th scope="col">Escortee scan</th><th scope="col">Escorter badge</th><th scope="col">Escorter scan</th><th scope="col">Status</th></tr></thead>
+          <tbody id="log"><tr><td colspan="5" class="empty">Loading transactions…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
